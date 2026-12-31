@@ -161,12 +161,13 @@ sind mit minisign signiert; der öffentliche Schlüssel ist eingebaut.
 
 ## Offene Punkte
 
-* `url` 2.5.9 und `cookie` 0.18.3 (Sicherheitskorrekturen RUSTSEC-2026-0592
-  und -0594) einspielen, sobald sie 14 Tage alt sind (ab 4.12. bzw. 7.12.),
-  mit Version 1.0.1. Vor 1.0.0 (25.11.) geprüft: Beide Pakete werden in kein
-  Programm eingebaut (`cargo tree -i` für Windows, macOS und Linux leer), sie
-  stehen nur als ungenutzte Wahlmöglichkeit in Cargo.lock. Alle übrigen
-  neueren Paketversionen waren am 25.11. jünger als 14 Tage.
+* Version 1.1.1: `zbus` 5.19.2 und `zvariant` 5.15.2 (nur Linux) ab
+  12.01.2027 mit `scripts/update-deps.sh` übernehmen. Bewertung aller
+  Meldungen in `docs/PRUEFPROTOKOLL.md`.
+* egui 0.38, notify 9, muda 0.22 und rfd 0.18 sind erschienen. Das sind
+  größere Umstellungen und deshalb nicht Teil von 1.1.1.
+* GitHub schaltet den wöchentlichen Lauf des Workflows `Security` ab, wenn
+  60 Tage lang nichts am Projekt geändert wurde. Dann dort wieder einschalten.
 * KI-Anbieter: Gemini-Modell voreingestellt `gemini-3.5-flash-lite`,
   Claude-Modell `claude-opus-5-5` (beide in den KI-Einstellungen änderbar).
   Der Google-KI-Modus wird über die Adresse `…/search?udm=50&q=…` geöffnet;

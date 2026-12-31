@@ -19,13 +19,14 @@ GitHub oder dem Linux-Rechner.
 ## Für jede Version
 
 1. **Vorbereiten** (Linux-Rechner):
-   * Updates und Sicherheitsmeldungen prüfen. `cargo audit`, dann
-     `scripts/check-release-age.py`. Bei Bedarf innerhalb der 14-Tage-Regel
-     aktualisieren (`scripts/pin-old-versions.py`).
+   * Pakete aktualisieren: `scripts/update-deps.sh`. Es nimmt nur Versionen,
+     die mindestens 14 Tage alt sind.
+   * Alle Prüfungen laufen lassen: `scripts/check.sh`. Alles muss grün sein,
+     auch der Workflow `Security` auf GitHub.
+   * Das Ergebnis in `docs/PRUEFPROTOKOLL.md` eintragen.
    * Die Version in `Cargo.toml` setzen.
    * In `CHANGELOG.md` die Überschrift `## [1.2.3]` anlegen. Ihr Text wird zur
      Release-Beschreibung.
-   * Alle Tests und Clippy für alle drei Systeme laufen lassen.
 2. **Bauen lassen** (nur nach Freigabe von Mr. M): Den Tag `v1.2.3` pushen.
    Der Workflow „Release“ baut:
    * `MrSizeMe-1.2.3-windows-x64-setup.exe`: Installer
@@ -33,6 +34,7 @@ GitHub oder dem Linux-Rechner.
    * `MrSizeMe-1.2.3-windows-x64.exe`: Programmdatei für das Update der portablen Version
    * `MrSizeMe-1.2.3-macos.dmg`: Apple-Chip und Intel
    * `MrSizeMe-1.2.3-linux-x86_64.tar.gz`
+   * `MrSizeMe-1.2.3-*.cdx.json`: Liste aller Bestandteile je System (SBOM)
    * `SHA256SUMS.txt`
 
    Alles landet als **Entwurf** auf GitHub.

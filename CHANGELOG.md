@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.1.1] - Unreleased
+
+### Security
+- Dependencies updated (all versions at least 14 days old). This closes
+  RUSTSEC-2026-0592 (url), -0594 (cookie), -0649, -0650 and -0659
+  (serde_json); none of them could be reached in MrSizeMe.
+- Every release now has a list of all parts per system (SBOM, CycloneDX).
+- Known vulnerabilities, secrets and the program code are checked with every
+  push and once a week; a release with an open vulnerability is not built.
+
 ## [1.1.0] - 2026-11-25
 
 ### Security

@@ -31,6 +31,12 @@ jobs:
             echo "assets/update-key.pub holds no public key yet (see docs/RELEASE.md)"; exit 1
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: No new or vulnerable dependencies
+        run: |
+          rustup update stable && rustup default stable
+          python3 scripts/check-release-age.py
+          cargo install cargo-audit --version 0.23.0 --locked
+          cargo audit
 
   windows:
     needs: check
@@ -102,8 +108,26 @@ jobs:
           name: linux
           path: dist/*.tar.gz
 
+  # A job of its own without write access, because it compiles a tool.
+  sbom:
+    needs: check
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ needs.check.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: List of all parts (SBOM)
+        run: |
+          rustup update stable && rustup default stable
+          cargo install cargo-cyclonedx --version 0.5.10 --locked
+          sh scripts/make-sbom.sh "$VERSION"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sbom
+          path: dist/*.cdx.json
+
   draft:
-    needs: [check, windows, macos, linux]
+    needs: [check, windows, macos, linux, sbom]
     runs-on: ubuntu-latest
     permissions:
       contents: write
