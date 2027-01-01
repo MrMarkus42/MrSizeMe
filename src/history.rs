@@ -308,7 +308,7 @@ pub fn trend(points: &[(i64, f64)]) -> Option<f64> {
         sxy += (x - mx) * (p.1 - my);
         sxx += (x - mx) * (x - mx);
     }
-    (sxx > 0.0).then(|| sxy / sxx)
+    (sxx > 0.0).then_some(sxy / sxx)
 }
 
 /// What the free space of the disk will do at the current pace.
