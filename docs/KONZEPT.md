@@ -161,8 +161,8 @@ sind mit minisign signiert; der öffentliche Schlüssel ist eingebaut.
 
 ## Offene Punkte
 
-* Version 1.1.1: `zbus` 5.19.2 und `zvariant` 5.15.2 (nur Linux) ab
-  12.01.2027 mit `scripts/update-deps.sh` übernehmen. Bewertung aller
+* Version 1.1.1: `zbus` 5.19.3 und `zvariant` 5.15.3 (nur Linux) ab
+  15.01.2027 mit `scripts/update-deps.sh` übernehmen. Bewertung aller
   Meldungen in `docs/PRUEFPROTOKOLL.md`.
 * egui 0.38, notify 9, muda 0.22 und rfd 0.18 sind erschienen. Das sind
   größere Umstellungen und deshalb nicht Teil von 1.1.1.
